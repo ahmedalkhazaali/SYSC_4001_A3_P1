@@ -1,0 +1,26 @@
++------------------------------------------------+
+|Time of Transition |PID | Old State | New State |
++------------------------------------------------+
+|                 0 | 10 |       NEW |     READY |
+0, 1, switch to kernel mode
+1, 3, context saved
+4, 1, find vector 0 in memory position 0x0000
+5, 1, load address 0X01E3 into the PC
+|                 6 | 10 |     READY |   RUNNING |
+|                 7 |  1 |       NEW |     READY |
+16, 1, switch to kernel mode
+17, 3, context saved
+20, 1, find vector 1 in memory position 0x0002
+21, 1, load address 0X029C into the PC
+|                22 | 10 |   RUNNING |TERMINATED |
+22, 1, switch to kernel mode
+23, 3, context saved
+26, 1, find vector 0 in memory position 0x0000
+27, 1, load address 0X01E3 into the PC
+|                28 |  1 |     READY |   RUNNING |
+33, 1, switch to kernel mode
+34, 3, context saved
+37, 1, find vector 1 in memory position 0x0002
+38, 1, load address 0X029C into the PC
+|                39 |  1 |   RUNNING |TERMINATED |
++------------------------------------------------+
